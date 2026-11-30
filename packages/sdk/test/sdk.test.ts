@@ -18,7 +18,8 @@ describe('URL safety', () => {
     assert.ok(assertSafeBaseUrl('http://127.0.0.1:4777'));
     assert.ok(assertSafeBaseUrl('http://localhost:4777'));
     assert.throws(() => assertSafeBaseUrl('http://ghostwork.example.com'), /plain http/);
-    assert.throws(() => assertSafeBaseUrl('https://user:pass@ghostwork.example.com'), /credentials/);
+    // Fake credentials on purpose: the SDK must refuse them. trufflehog:ignore
+    assert.throws(() => assertSafeBaseUrl('https://user:pass@ghostwork.example.com'), /credentials/); // trufflehog:ignore
     assert.throws(() => assertSafeBaseUrl('ftp://x'), /http or https/);
   });
 });
