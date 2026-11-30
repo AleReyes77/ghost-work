@@ -26,4 +26,5 @@ jobs:
           path-to-signatures: signatures/version1/cla.json
           path-to-document: https://github.com/AleReyes77/ghost-work/blob/main/CLA.md
           branch: cla-signatures
-          allowlist: AleReyes77,dependabot[bot],github-actions[bot]
+          # web-flow is the committer GitHub uses for Dependabot and web edits; authors are still checked.
+          allowlist: AleReyes77,web-flow,dependabot[bot],github-actions[bot]
