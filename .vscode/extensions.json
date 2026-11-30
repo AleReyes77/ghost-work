@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "github.vscode-github-actions",
+    "bierner.markdown-mermaid",
+    "mechatroner.rainbow-csv"
+  ]
+}

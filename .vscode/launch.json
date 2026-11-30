@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Analyze example (order processing)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/packages/cli/dist/main.js",
+      "args": ["analyze", "examples/order-processing"],
+      "preLaunchTask": "build",
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/packages/*/dist/**/*.js"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Serve dashboard",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/packages/cli/dist/main.js",
+      "args": ["serve"],
+      "preLaunchTask": "build",
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/packages/*/dist/**/*.js"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run tests",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test", "--disable-warning=ExperimentalWarning", "packages/*/test/*.test.ts"],
+      "preLaunchTask": "build",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Order processing",
+  "unit": "order",
+  "officialActivities": [
+    {
+      "name": "Process order",
+      "standardMinutes": 5
+    },
+    {
+      "name": "Validate address",
+      "standardMinutes": 0,
+      "aliases": [
+        "Address validation"
+      ]
+    }
+  ],
+  "officialSystems": [
+    "ERP"
+  ],
+  "costPerHour": 14,
+  "currency": "USD",
+  "volumePerMonth": 1200
+}

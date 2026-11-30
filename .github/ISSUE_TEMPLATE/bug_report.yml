@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in Ghost Work does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problem? Do not use this form — report it privately: https://github.com/AleReyes77/ghost-work/security/advisories/new
+        Never paste real event logs with names or customer data. Reduce the problem to a small, fictional example.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal example
+      description: A few fictional CSV rows and the process.json that reproduce it.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `ghostwork --version` and `node --version`.
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+{
+  "name": "Aprobación de facturas",
+  "unit": "factura",
+  "officialActivities": [
+    {
+      "name": "Registrar factura",
+      "standardMinutes": 2
+    },
+    {
+      "name": "Aprobar factura",
+      "standardMinutes": 3
+    }
+  ],
+  "officialSystems": [
+    "ERP"
+  ],
+  "costPerHour": 9,
+  "currency": "USD",
+  "volumePerMonth": 800
+}

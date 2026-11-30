@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ghost Work reconstructs the hidden work around an official business process." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Ghost Work — the invisible work detector</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" class="defs">
+      <defs>
+        <pattern id="hatch-ghost" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect class="f-ghost" width="2.2" height="6" />
+        </pattern>
+        <pattern id="dots-ghost" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle class="f-ghost" cx="2.5" cy="2.5" r="1.1" />
+        </pattern>
+        <marker id="arrow-failure" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="f-failure" d="M0 0 10 5 0 10z" />
+        </marker>
+      </defs>
+    </svg>
+
+    <header class="masthead">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M6 29.5V14a10 10 0 0 1 20 0v15.5l-3.33-2.5-3.34 2.5L16 27l-3.33 2.5L9.33 27Z" class="s-ghost" fill="none" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M16 9.5V15l3.5 2.2" class="s-official" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>
+          <span class="brand-name">Ghost Work</span><br />
+          <span class="brand-tag" data-i18n="tagline">The invisible work detector</span>
+        </span>
+      </a>
+      <div class="controls">
+        <label class="field">
+          <span data-i18n="sample">Example</span>
+          <select id="sample"></select>
+        </label>
+        <button id="open-upload" class="button secondary" type="button" data-i18n="uploadOpen">Analyze your own data</button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" aria-busy="true">
+      <p class="status" data-i18n="loading">Reconstructing the hidden work…</p>
+      <noscript><p class="status">Ghost Work needs JavaScript to draw the report. Use the CLI: ghostwork analyze &lt;folder&gt;</p></noscript>
+    </main>
+
+    <dialog id="upload" aria-labelledby="upload-title">
+      <form id="upload-form" method="dialog">
+        <h2 id="upload-title" data-i18n="uploadTitle">Analyze your own data</h2>
+        <p class="help" data-i18n="uploadHelp"></p>
+        <label>
+          <span data-i18n="eventsFile">Event log (CSV or JSON)</span>
+          <input id="events-file" type="file" accept=".csv,.json,text/csv,application/json" />
+        </label>
+        <label>
+          <span data-i18n="processFile">Process definition (JSON)</span>
+          <input id="process-file" type="file" accept=".json,application/json" />
+        </label>
+        <label id="api-key-field" hidden>
+          <span data-i18n="apiKey">API key</span>
+          <input id="api-key" type="password" autocomplete="off" />
+        </label>
+        <p class="form-error" id="upload-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="button secondary" type="button" id="cancel-upload" data-i18n="cancel">Cancel</button>
+          <button class="button" type="submit" data-i18n="analyze">Analyze</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+    <footer class="site-footer">
+      <span data-i18n="footerLicense">Open core under AGPL-3.0-or-later.</span>
+      <span data-i18n="footerTrademark"></span>
+    </footer>
+  </body>
+</html>
