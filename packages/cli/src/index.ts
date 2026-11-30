@@ -234,8 +234,13 @@ async function initCommand(args: string[], io: Io): Promise<number> {
   ];
   for (const [name, content] of files) {
     const path = join(dir, name);
-    if (existsSync(path)) throw new UsageError(`${path} already exists; not overwriting.`);
-    await writeFile(path, content, 'utf8');
+    try {
+      // 'wx' fails atomically if the file exists: never overwrite the user's data.
+      await writeFile(path, content, { encoding: 'utf8', flag: 'wx' });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new UsageError(`${path} already exists; not overwriting.`);
+      throw error;
+    }
   }
   io.stdout(`Created ${join(dir, 'process.json')} and ${join(dir, 'events.csv')}\nNext: ghostwork analyze ${args[0] ?? 'ghost-work-data'}\n`);
   return 0;

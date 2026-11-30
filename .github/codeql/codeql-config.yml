@@ -1,0 +1,6 @@
+name: Ghost Work CodeQL config
+
+# Tests read local fixtures and talk to a server on 127.0.0.1 on purpose.
+paths-ignore:
+  - packages/*/test
+  - examples

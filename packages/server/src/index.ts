@@ -9,8 +9,8 @@
  * Copyright (C) 2026 Alejandro Reyes
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-import { createHash, timingSafeEqual } from 'node:crypto';
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { timingSafeEqual } from 'node:crypto';
+import { open, readdir, readFile, stat, type FileHandle } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join, resolve, sep } from 'node:path';
@@ -72,14 +72,36 @@ export function isLoopback(host: string): boolean {
   return host === 'localhost' || host === '::1' || host === '[::1]' || /^127\./.test(host);
 }
 
-function digest(value: string): Buffer {
-  return createHash('sha256').update(value).digest();
-}
-
-/** Constant-time comparison so the key cannot be guessed byte by byte. */
+/**
+ * Constant-time comparison so the key cannot be guessed byte by byte. Both
+ * values are padded to the same length, compared in full, and only then is
+ * the length checked.
+ */
 export function keyMatches(provided: string | undefined, expected: string): boolean {
   if (!provided) return false;
-  return timingSafeEqual(digest(provided), digest(expected));
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  const size = Math.max(a.length, b.length);
+  const paddedA = Buffer.alloc(size);
+  const paddedB = Buffer.alloc(size);
+  a.copy(paddedA);
+  b.copy(paddedB);
+  const same = timingSafeEqual(paddedA, paddedB);
+  return same && a.length === b.length;
+}
+
+/** Reads a regular file through one handle (no stat-then-read race). Null when missing or not a file. */
+async function readRegularFile(path: string): Promise<Buffer | null> {
+  let handle: FileHandle | undefined;
+  try {
+    handle = await open(path, 'r');
+    if (!(await handle.stat()).isFile()) return null;
+    return await handle.readFile();
+  } catch {
+    return null;
+  } finally {
+    await handle?.close();
+  }
 }
 
 class HttpError extends Error {
@@ -177,14 +199,16 @@ async function serveStatic(root: string, pathname: string, res: ServerResponse):
   }
   if (decoded.includes('\0')) return false;
   const base = resolve(root);
-  let file = resolve(base, `.${decoded}`);
+  const file = resolve(base, `.${decoded}`);
   if (file !== base && !file.startsWith(base + sep)) return false; // path traversal
-  try {
-    const info = await stat(file);
-    if (info.isDirectory()) file = join(file, 'index.html');
-    const type = CONTENT_TYPES[extname(file).toLowerCase()];
-    if (!type) return false;
-    const body = await readFile(file);
+
+  // A directory request ("/" or "/docs/") serves its index.html.
+  const candidates = decoded.endsWith('/') || file === base ? [join(file, 'index.html')] : [file, join(file, 'index.html')];
+  for (const candidate of candidates) {
+    const type = CONTENT_TYPES[extname(candidate).toLowerCase()];
+    if (!type) continue;
+    const body = await readRegularFile(candidate);
+    if (!body) continue;
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       'content-type': type,
@@ -192,9 +216,8 @@ async function serveStatic(root: string, pathname: string, res: ServerResponse):
     });
     res.end(body);
     return true;
-  } catch {
-    return false;
   }
+  return false;
 }
 
 export function createGhostWorkServer(options: ServerOptions = {}): Server {

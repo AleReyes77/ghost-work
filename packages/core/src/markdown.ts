@@ -49,7 +49,8 @@ const TEXT = {
 } as const;
 
 function cell(value: string): string {
-  return value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+  // Escape backslashes first, then pipes, so a value can never break out of its table cell.
+  return value.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
 /** Renders a report as GitHub-flavored Markdown (for wikis, PRs, emails). */

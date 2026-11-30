@@ -9,7 +9,7 @@
  * Exit code 1 when something suspicious is found.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readFileSync } from 'node:fs';
 
 const RULES = [
   { name: 'Private key', pattern: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY( BLOCK)?-----/ },
@@ -56,11 +56,16 @@ function scanWorkingTree() {
     }
     if (file === SELF || SKIP.some((p) => p.test(file))) continue;
     let text;
+    let fd;
     try {
-      if (statSync(file).size > 5 * 1024 * 1024) continue;
-      text = readFileSync(file, 'utf8');
+      // One descriptor for size check and read: no stat-then-read race.
+      fd = openSync(file, 'r');
+      if (fstatSync(fd).size > 5 * 1024 * 1024) continue;
+      text = readFileSync(fd, 'utf8');
     } catch {
       continue; // deleted in the working tree
+    } finally {
+      if (fd !== undefined) closeSync(fd);
     }
     text.split(/\r?\n/).forEach((line, i) => scanLine(line, `${file}:${i + 1}`, findings));
   }
