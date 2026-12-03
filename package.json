@@ -28,12 +28,13 @@
     "clean": "node scripts/clean.mjs",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "node --test --disable-warning=ExperimentalWarning \"packages/*/test/*.test.ts\"",
-    "check": "npm run build && npm run typecheck && npm test && npm run scan:secrets",
+    "check": "npm run build && npm run typecheck && npm test && npm run scan:secrets && npm run scan:open-core",
     "start": "node packages/cli/dist/main.js serve",
     "demo": "node packages/cli/dist/main.js analyze examples/order-processing",
     "demo:es": "node packages/cli/dist/main.js analyze examples/invoice-approval --lang es",
     "examples:generate": "node examples/generate.mjs",
     "scan:secrets": "node scripts/scan-secrets.mjs",
+    "scan:open-core": "node scripts/check-open-core.mjs",
     "evidence": "node scripts/make-evidence.mjs"
   },
   "devDependencies": {
