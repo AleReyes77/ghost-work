@@ -2,6 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
+      // F5: compila, arranca el panel y la API, y abre el navegador cuando está listo.
+      "name": "Abrir en el navegador",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm start",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "compilar",
+      "serverReadyAction": {
+        "pattern": "(https?://[^\\s\\u001b]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
       "name": "Analyze example (order processing)",
       "type": "node",
       "request": "launch",
