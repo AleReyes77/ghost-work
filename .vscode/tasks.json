@@ -7,6 +7,7 @@
     { "label": "serve dashboard", "type": "npm", "script": "start", "dependsOn": "build", "isBackground": true, "problemMatcher": [] },
     { "label": "demo (EN)", "type": "npm", "script": "demo", "dependsOn": "build", "problemMatcher": [] },
     { "label": "demo (ES)", "type": "npm", "script": "demo:es", "dependsOn": "build", "problemMatcher": [] },
-    { "label": "scan secrets", "type": "npm", "script": "scan:secrets", "problemMatcher": [] }
+    { "label": "scan secrets", "type": "npm", "script": "scan:secrets", "problemMatcher": [] },
+    { "label": "compilar", "type": "shell", "command": "npm run build", "problemMatcher": ["$tsc"] }
   ]
 }
